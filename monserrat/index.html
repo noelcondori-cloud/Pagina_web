@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feliz cumpleaños, Monserrat 💗</title>
+<meta name="description" content="Una sorpresa de cumpleaños para Monserrat: apaga la vela y descubre tu regalo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#ff5fa2;--rosa2:#ffd1e6;--crema:#fff7fb;--texto:#4a2340;--noche:#1a0b12}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Baloo 2',system-ui,sans-serif;background:var(--noche);color:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.2s ease}
+.hidden{opacity:0;pointer-events:none}
+
+/* ---------- Escena 1: la vela ---------- */
+#vela{background:radial-gradient(ellipse at 50% 60%,#3a1626 0%,#1a0b12 55%,#0b0408 100%);text-align:center;padding:24px 16px}
+#vela h1{font-weight:700;font-size:clamp(26px,6vw,40px);letter-spacing:.5px}
+#vela .sub{opacity:.75;font-size:clamp(15px,3.8vw,19px);margin-top:4px;max-width:30ch}
+#contador{font-size:56px;font-weight:800;height:70px;color:#ffcf7a;text-shadow:0 0 20px #ff9a3c}
+.candle-wrap{position:relative;width:140px;height:340px;margin-top:10px;cursor:pointer}
+.glow{position:absolute;left:50%;top:40px;width:340px;height:340px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,170,60,.35),transparent 65%);transition:opacity .6s;pointer-events:none;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.candle{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100px;height:210px;border-radius:10px 10px 6px 6px;background:linear-gradient(90deg,#e9dfc8 0%,#fffaf0 35%,#fff 50%,#f3ead6 75%,#d8cbb0 100%)}
+.candle::before{content:"";position:absolute;top:-8px;left:-4px;right:-4px;height:34px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fffdf5,#efe4cc);box-shadow:0 6px 0 -2px #fff8e8}
+.drip{position:absolute;top:10px;width:14px;background:#fffaf0;border-radius:0 0 10px 10px}
+.wick{position:absolute;bottom:208px;left:50%;width:4px;height:18px;margin-left:-2px;background:#2b1a10;border-radius:2px}
+.flame{position:absolute;bottom:222px;left:50%;width:34px;height:70px;margin-left:-17px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 75%,#fff6c2 0%,#ffc23d 30%,#ff7a1a 65%,rgba(255,80,0,0) 100%);transform-origin:50% 90%;animation:flick .18s infinite alternate;filter:blur(.4px);transition:opacity .4s,transform .4s}
+@keyframes flick{from{transform:rotate(-2deg) scaleY(1)}to{transform:rotate(2deg) scaleY(1.06)}}
+.flame.windy{animation:wind .12s infinite alternate}
+@keyframes wind{from{transform:rotate(-18deg) scale(.85,.9) translateX(-6px)}to{transform:rotate(-8deg) scale(.7,.8) translateX(-10px)}}
+.out .flame,.out .glow{opacity:0}
+.smoke{position:absolute;bottom:230px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:rgba(220,220,220,.5);opacity:0;filter:blur(4px)}
+.out .smoke{animation:smoke 2.4s ease-out forwards}
+.out .smoke:nth-child(2){animation-delay:.25s}.out .smoke:nth-child(3){animation-delay:.5s}
+@keyframes smoke{0%{opacity:.8;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(20px,-160px) scale(6)}}
+.btn{margin-top:22px;border:0;border-radius:999px;padding:14px 26px;font:700 18px 'Baloo 2',sans-serif;color:#fff;background:linear-gradient(135deg,#ff7ab6,#ff4f8b);box-shadow:0 8px 24px rgba(255,79,139,.45);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.35);box-shadow:none;font-size:15px;padding:10px 20px;margin-top:12px}
+.meter{width:200px;height:10px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:14px;overflow:hidden;display:none}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf7a,#ff5fa2);transition:width .08s}
+
+/* ---------- Escena 2: la tarjeta ---------- */
+#tarjeta{background:var(--crema);color:var(--texto);overflow-y:auto;justify-content:flex-start;padding:28px 16px 40px}
+#tarjeta>*{flex-shrink:0}
+#tarjeta::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 10%,#ffe3f0 0,transparent 40%),radial-gradient(circle at 85% 90%,#ffe9d6 0,transparent 40%);z-index:-1}
+.titulo{text-align:center;margin-top:10px}
+.titulo .feliz{font-weight:800;font-size:clamp(30px,8vw,56px);line-height:1;letter-spacing:1px}
+.titulo .nombre{font-family:'Pacifico',cursive;font-size:clamp(44px,13vw,92px);color:var(--rosa);line-height:1.2;text-shadow:3px 3px 0 #ffd1e6;display:inline-block;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both .3s}
+.titulo .amiga{font-size:clamp(20px,5vw,28px);font-weight:700;margin-top:2px}
+@keyframes pop{from{transform:scale(0) rotate(-10deg)}to{transform:scale(1)}}
+.gatos{position:relative;width:min(100%,560px);height:min(100vw,520px);margin:10px auto 0}
+.gato{position:absolute;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(120,40,80,.18));transition:transform .2s}
+.gato:active{transform:scale(.92)}
+.gato img{width:100%;display:block;pointer-events:none}
+.g1{width:40%;left:31%;top:0;animation:bob 2.6s ease-in-out infinite}
+.g2{width:48%;left:0;bottom:4%;animation:bob 3s ease-in-out infinite .4s}
+.g3{width:40%;right:0;bottom:4%;animation:bob 2.8s ease-in-out infinite .8s}
+@keyframes bob{50%{translate:0 -10px;rotate:2deg}}
+.burbuja{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(0);background:#fff;border:2px solid var(--rosa2);color:var(--texto);border-radius:16px;padding:8px 12px;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px rgba(255,95,162,.2);transition:transform .25s cubic-bezier(.2,1.6,.4,1);z-index:3}
+.burbuja.show{transform:translateX(-50%) scale(1)}
+.pista{text-align:center;font-size:15px;opacity:.7;margin-top:6px}
+.carta{max-width:520px;margin:22px auto 0;background:#fff;border-radius:22px;padding:22px 22px 18px;box-shadow:0 12px 34px rgba(255,95,162,.18);border:2px dashed var(--rosa2);font-size:18px;line-height:1.5}
+.carta h2{font-family:'Pacifico',cursive;color:var(--rosa);font-weight:400;font-size:26px;margin-bottom:6px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.acciones .btn{margin:0}
+.acciones .btn.sec{background:#fff;color:var(--rosa);border:2px solid var(--rosa2);box-shadow:none}
+canvas#confeti{position:fixed;inset:0;pointer-events:none;z-index:10}
+.deseo{margin-top:14px;display:none;text-align:center;font-weight:700;color:var(--rosa)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important}}
+</style>
+</head>
+<body>
+
+<!-- ESCENA 1 -->
+<section class="scene" id="vela">
+  <h1>Apaga la vela, Monserrat 🕯️</h1>
+  <p class="sub">Pide un deseo… y sopla fuerte al micrófono 🌬️ (o toca la llama 3 veces)</p>
+  <div id="contador"></div>
+  <div class="candle-wrap" id="candle">
+    <div class="glow"></div>
+    <div class="smoke"></div><div class="smoke"></div><div class="smoke"></div>
+    <div class="flame" id="flame"></div>
+    <div class="wick"></div>
+    <div class="candle"><span class="drip" style="left:14px;height:38px"></span><span class="drip" style="left:62px;height:24px"></span></div>
+  </div>
+  <div class="meter" id="meter"><i></i></div>
+  <button class="btn" id="btnMic">🎤 Soplar con el micrófono</button>
+</section>
+
+<!-- ESCENA 2 -->
+<section class="scene hidden" id="tarjeta" aria-live="polite">
+  <div class="titulo">
+    <div class="feliz">FELIZ CUMPLEAÑOS</div>
+    <div class="nombre">Monserrat</div>
+    <div class="amiga">amiga 💗🎂</div>
+  </div>
+
+  <div class="gatos">
+    <div class="gato g1" data-msg="¡Rosas para ti! 🌹"><span class="burbuja"></span><img src="img/gato-rosas.png" alt="Gatito con un ramo de rosas rojas"></div>
+    <div class="gato g2" data-msg="Eres la más linda 🦋"><span class="burbuja"></span><img src="img/gato-mariposa.png" alt="Gatito con mariposa y flores rosadas"></div>
+    <div class="gato g3" data-msg="¡Pastel time! 🎂"><span class="burbuja"></span><img src="img/gato-pastel.png" alt="Gatito con gorro de cumpleaños y pastel"></div>
+  </div>
+  <p class="pista">👆 Toca a los gatitos, tienen algo que decirte</p>
+
+  <div class="carta">
+    <h2>Para ti, Monserrat</h2>
+    <p>Hoy el mundo celebra que existes ✨. Gracias por tu risa, por tu cariño y por ser una amiga tan especial. Que este nuevo año te traiga muchas flores, mucho pastel y todo lo que deseaste al apagar la vela. ¡Te quiero mucho! 💗</p>
+  </div>
+
+  <div class="acciones">
+    <button class="btn" id="btnMusica">🎵 Cantar Cumpleaños Feliz</button>
+    <button class="btn sec" id="btnConfeti">🎉 Más confeti</button>
+    <button class="btn sec" id="btnOtra">🕯️ Otra vez</button>
+  </div>
+  <p class="deseo" id="deseo">🌠 Tu deseo ya está en camino…</p>
+</section>
+
+<canvas id="confeti"></canvas>
+
+<script>
+const $=s=>document.querySelector(s);
+const vela=$('#vela'),tarjeta=$('#tarjeta'),candle=$('#candle'),flame=$('#flame'),cont=$('#contador'),meter=$('#meter'),bar=meter.querySelector('i');
+let soplos=0,apagada=false,audioCtx=null,stream=null,raf=null;
+
+function ctx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+
+function soplo(){
+  if(apagada)return;
+  soplos++;
+  cont.textContent=Math.max(0,3-soplos)||'';
+  flame.classList.add('windy');
+  setTimeout(()=>flame.classList.remove('windy'),450);
+  if(soplos>=3)apagar();
+}
+function apagar(){
+  apagada=true;cont.textContent='';
+  candle.classList.add('out');
+  pararMic();
+  setTimeout(()=>{vela.classList.add('hidden');},1800);
+  setTimeout(()=>{tarjeta.classList.remove('hidden');confeti(260);},2900);
+}
+candle.addEventListener('click',soplo);
+
+$('#btnMic').addEventListener('click',async()=>{
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const ac=ctx(),src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();
+    an.fftSize=512;src.connect(an);
+    const data=new Uint8Array(an.fftSize);
+    meter.style.display='block';$('#btnMic').style.display='none';
+    let fuerte=0,espera=0;
+    const loop=()=>{
+      an.getByteTimeDomainData(data);
+      let s=0;for(const v of data){const x=(v-128)/128;s+=x*x}
+      const rms=Math.sqrt(s/data.length);
+      bar.style.width=Math.min(100,rms*400)+'%';
+      if(espera>0)espera--;
+      else if(rms>.16){fuerte++;if(fuerte>6){soplo();fuerte=0;espera=35}}
+      else fuerte=Math.max(0,fuerte-1);
+      raf=requestAnimationFrame(loop);
+    };loop();
+  }catch(e){
+    $('#btnMic').textContent='Sin micrófono: toca la llama 👆';
+  }
+});
+function pararMic(){if(raf)cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());meter.style.display='none'}
+
+/* Gatitos que hablan */
+document.querySelectorAll('.gato').forEach(g=>g.addEventListener('click',()=>{
+  const b=g.querySelector('.burbuja');b.textContent=g.dataset.msg;b.classList.add('show');
+  miau(); confeti(40);
+  clearTimeout(g._t);g._t=setTimeout(()=>b.classList.remove('show'),2200);
+}));
+function miau(){
+  const ac=ctx(),o=ac.createOscillator(),gn=ac.createGain(),t=ac.currentTime;
+  o.type='triangle';o.frequency.setValueAtTime(700,t);o.frequency.linearRampToValueAtTime(1100,t+.12);o.frequency.linearRampToValueAtTime(600,t+.4);
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.15,t+.05);gn.gain.linearRampToValueAtTime(0,t+.42);
+  o.connect(gn).connect(ac.destination);o.start(t);o.stop(t+.45);
+}
+
+/* Cumpleaños feliz (melodía tradicional) */
+$('#btnMusica').addEventListener('click',()=>{
+  const ac=ctx(),N={C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,Bb4:466.2,C5:523.3};
+  const m=[['C4',.75],['C4',.25],['D4',1],['C4',1],['F4',1],['E4',2],['C4',.75],['C4',.25],['D4',1],['C4',1],['G4',1],['F4',2],['C4',.75],['C4',.25],['C5',1],['A4',1],['F4',1],['E4',1],['D4',2],['Bb4',.75],['Bb4',.25],['A4',1],['F4',1],['G4',1],['F4',2.5]];
+  let t=ac.currentTime+.1;const b=.42;
+  for(const [n,d] of m){
+    const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=N[n];
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*b);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*b+.05);t+=d*b;
+  }
+  setTimeout(()=>{$('#deseo').style.display='block';confeti(200)},(t-ac.currentTime)*1000);
+});
+$('#btnConfeti').addEventListener('click',()=>confeti(220));
+$('#btnOtra').addEventListener('click',()=>{
+  tarjeta.classList.add('hidden');candle.classList.remove('out');soplos=0;apagada=false;cont.textContent='';
+  $('#btnMic').style.display='';$('#btnMic').textContent='🎤 Soplar con el micrófono';
+  setTimeout(()=>vela.classList.remove('hidden'),600);
+});
+
+/* Confeti */
+const cv=$('#confeti'),c2=cv.getContext('2d');let piezas=[],anim=null;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;c2.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',size);size();
+const cols=['#ff5fa2','#ffd1e6','#ffcf7a','#ff8fab','#c77dff','#7bdff2','#ffffff'];
+function confeti(n){
+  for(let i=0;i<n;i++)piezas.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[i%cols.length],heart:Math.random()<.18});
+  if(!anim)tick();
+}
+function tick(){
+  c2.clearRect(0,0,innerWidth,innerHeight);
+  piezas=piezas.filter(p=>p.y<innerHeight+30);
+  for(const p of piezas){
+    p.x+=p.vx+Math.sin(p.y/40);p.y+=p.vy;p.r+=p.vr;
+    c2.save();c2.translate(p.x,p.y);c2.rotate(p.r);
+    if(p.heart){c2.font='16px serif';c2.fillText('💗',-8,8)}
+    else{c2.fillStyle=p.c;c2.fillRect(-p.w/2,-p.h/2,p.w,p.h)}
+    c2.restore();
+  }
+  anim=piezas.length?requestAnimationFrame(tick):null;
+  if(!anim)c2.clearRect(0,0,innerWidth,innerHeight);
+}
+</script>
+</body>
+</html>

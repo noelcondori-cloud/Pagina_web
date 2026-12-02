@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Página de cumpleaños para Camila: pastel, canción, carta, video y datos curiosos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<title>Feliz cumpleaños, Camila</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: una tarjeta de cumpleaños que se abre en secciones apiladas, cada una con una actividad para tocar. */
+:root{
+  --salmon:#F2A491;      /* fondo del video */
+  --salmon-deep:#E07F6B;
+  --peach:#FFD3A8;       /* crema del pastel */
+  --cream:#FFF6EE;
+  --lilac:#AEB8E6;       /* ojos de la foto */
+  --lilac-deep:#6E7BC4;
+  --ink:#5A3427;         /* línea café del dibujo */
+  --ink-soft:#8A6253;
+  --cherry:#E2533F;
+  --paper:#FFFFFF;
+  --f-display:"Fredoka","Baloo 2",ui-rounded,system-ui,sans-serif;
+  --f-hand:"Caveat","Comic Sans MS",cursive;
+  --f-body:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lilac-deep);outline-offset:3px;border-radius:8px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.eyebrow{font-family:var(--f-hand);font-size:1.6rem;color:var(--salmon-deep);line-height:1}
+.sec-head{display:grid;gap:8px;margin-bottom:28px;max-width:40rem}
+.sec-head h2{font-size:clamp(2rem,5vw,2.8rem);font-weight:600}
+.sec-head p{color:var(--ink-soft)}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--salmon);color:var(--paper);position:relative;overflow:hidden;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 56px);padding-bottom:64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(3rem,9vw,6.2rem);font-weight:700;letter-spacing:-.01em}
+.hero h1 .hand{display:block;font-family:var(--f-hand);font-weight:700;font-size:.62em;color:var(--peach);transform:rotate(-4deg);transform-origin:left;margin-bottom:-.05em}
+.hero h1 .name{display:inline-block}
+.hero h1 .name span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.hero-lede{margin-top:18px;font-size:1.15rem;max-width:30rem;color:#FFF3EC}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 22px;font-family:var(--f-display);font-weight:600;font-size:1.05rem;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--paper);box-shadow:0 4px 0 #3a2018}
+.btn-light{background:var(--paper);color:var(--ink);box-shadow:0 4px 0 #d78572}
+.btn-lilac{background:var(--lilac-deep);color:var(--paper);box-shadow:0 4px 0 #4a559a}
+.photo{justify-self:center;position:relative;width:min(340px,80vw);aspect-ratio:1;max-width:100%}
+.photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:8px solid var(--paper);box-shadow:0 18px 0 var(--salmon-deep);display:block}
+.photo .sticker{position:absolute;font-family:var(--f-hand);font-weight:700;background:var(--paper);color:var(--salmon-deep);padding:4px 14px;border-radius:999px;font-size:1.5rem;box-shadow:0 3px 0 #e8b3a5}
+.photo .s1{top:4%;left:-6%;transform:rotate(-10deg)}
+.photo .s2{bottom:6%;right:-4%;transform:rotate(8deg);color:var(--lilac-deep)}
+.balloon{position:absolute;z-index:1;width:54px;height:66px;border-radius:50% 50% 48% 48%;opacity:.85;animation:float 9s ease-in-out infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:70px;background:rgba(255,255,255,.7)}
+.b1{left:4%;top:62%;background:var(--peach)}
+.b2{left:44%;top:10%;background:var(--lilac);animation-delay:-3s;width:40px;height:50px}
+.b3{right:3%;top:70%;background:var(--paper);animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wave{display:block;width:100%;height:40px;background:var(--salmon);-webkit-mask:radial-gradient(22px 20px at 50% 0,#000 98%,transparent) 0 0/44px 40px repeat-x;mask:radial-gradient(22px 20px at 50% 0,#000 98%,transparent) 0 0/44px 40px repeat-x}
+
+/* ---------- NAV DE ACTIVIDADES ---------- */
+.steps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding-top:28px}
+.steps a{font-family:var(--f-display);font-weight:500;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid #F1D9CC;padding:6px 16px;border-radius:999px;font-size:.95rem}
+.steps a:hover{border-color:var(--salmon)}
+
+/* ---------- PASTEL ---------- */
+.cake-zone{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cake-stage{background:var(--paper);border-radius:28px;padding:40px 20px 28px;display:grid;justify-items:center;gap:18px;border:3px solid #F6E2D8;position:relative;overflow:hidden}
+.cake-stage.dark{background:#3B2A3F}
+.cake{position:relative;width:260px;max-width:100%;height:230px}
+.candles{position:absolute;left:0;right:0;top:0;display:flex;justify-content:center;gap:22px;height:90px;align-items:flex-end;z-index:3}
+.candle{position:relative;width:14px;height:58px;border:0;padding:0;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,var(--paper) 0 7px,var(--lilac) 7px 14px);box-shadow:inset 0 0 0 2px var(--ink)}
+.candle::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:8px;background:var(--ink);transform:translateX(-50%)}
+.flame{position:absolute;left:50%;bottom:calc(100% + 6px);width:16px;height:26px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff7c2 0 25%,#ffc23d 45%,#ff7a2f 80%);animation:flick .5s ease-in-out infinite alternate;transform-origin:50% 100%;transition:opacity .3s, transform .3s;pointer-events:none}
+.flame::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,80,.35),transparent 70%)}
+.candle.out .flame{opacity:0;transform:translateX(-50%) scale(.2)}
+.smoke{position:absolute;left:50%;bottom:100%;width:8px;height:8px;border-radius:50%;background:rgba(150,140,150,.6);opacity:0;pointer-events:none}
+.candle.out .smoke{animation:smoke 1.4s ease-out forwards}
+@keyframes smoke{0%{opacity:.8;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-30%,-50px) scale(3)}}
+@keyframes flick{0%{transform:translateX(-50%) rotate(-4deg) scaleY(1)}100%{transform:translateX(-50%) rotate(4deg) scaleY(1.12)}}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border:3px solid var(--ink);border-radius:14px}
+.tier.top{top:86px;width:180px;height:62px;background:var(--peach);z-index:2}
+.tier.top::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:26px;background:var(--paper);border:3px solid var(--ink);border-radius:14px 14px 18px 18px;
+  -webkit-mask:radial-gradient(12px 14px at 12px 100%,transparent 98%,#000) 0 0/24px 100%;}
+.tier.bottom{top:142px;width:240px;height:82px;background:#FFE6CC;z-index:1}
+.tier.bottom::after{content:"";position:absolute;left:0;right:0;top:34px;height:10px;background:var(--salmon)}
+.cherry{position:absolute;top:-10px;width:16px;height:16px;border-radius:50%;background:var(--cherry);border:2px solid var(--ink);z-index:4}
+.plate{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:280px;max-width:110%;height:14px;border-radius:50%;background:#EDE3F7;border:3px solid var(--ink)}
+.cake-msg{font-family:var(--f-hand);font-size:1.7rem;text-align:center;min-height:2.4em;line-height:1.2}
+.cake-stage.dark .cake-msg{color:#FFE7B8}
+.cake-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.how{display:grid;gap:14px;counter-reset:s;padding:0;margin:0;list-style:none}
+.how li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.how li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--salmon);color:var(--paper);font-family:var(--f-display);font-weight:600;font-size:1.3rem;display:grid;place-items:center}
+.how b{font-family:var(--f-display);font-weight:600}
+
+/* ---------- CANCIÓN ---------- */
+.song{background:var(--lilac);}
+.song .sec-head h2,.song .eyebrow{color:var(--ink)}
+.song .eyebrow{color:var(--lilac-deep)}
+.player{background:var(--paper);border-radius:28px;padding:28px;display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;box-shadow:0 10px 0 #8E9AD6}
+.vinyl-box{display:grid;gap:16px;justify-items:center;text-align:center}
+.vinyl{width:200px;height:200px;max-width:100%;border-radius:50%;background:repeating-radial-gradient(circle,#2b2230 0 2px,#3a2f40 2px 4px);display:grid;place-items:center;position:relative}
+.vinyl::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cream)}
+.vinyl img{width:44%;height:44%;border-radius:50%;object-fit:cover;border:4px solid var(--salmon)}
+.vinyl.spin{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track-title{font-family:var(--f-display);font-weight:600;font-size:1.2rem;line-height:1.2}
+.track-sub{font-size:.9rem;color:var(--ink-soft)}
+.progress{width:100%;height:8px;border-radius:99px;background:#ECEAF8;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--lilac-deep);border-radius:99px}
+.lyrics{display:grid;gap:18px;min-width:0}
+.stanza-label{font-family:var(--f-display);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac-deep)}
+.stanza{display:grid;gap:2px}
+.line{font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:500;color:#B9AFC2;transition:color .2s}
+.line.past{color:var(--ink-soft)}
+.line.now{color:var(--ink)}
+.w{transition:color .12s, background .12s;border-radius:6px;padding:0 1px}
+.w.lit{color:var(--salmon-deep)}
+.mix{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:2px solid #E1E4F6;background:var(--paper);border-radius:999px;padding:4px 14px;font-size:.9rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--lilac-deep);border-color:var(--lilac-deep);color:var(--paper)}
+.note-tip{font-size:.92rem;color:var(--ink-soft);margin-top:4px}
+
+/* ---------- CARTA ---------- */
+.letter{background:var(--paper);border-radius:6px;padding:44px clamp(22px,5vw,60px);max-width:44rem;margin:0 auto;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 37px,#F7E3DA 37px 38px);background-position:0 30px;box-shadow:0 2px 0 #F1D9CC,0 20px 40px -20px rgba(90,52,39,.25);transform:rotate(-.6deg)}
+.letter::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;background:rgba(174,184,230,.75);transform:translateX(-50%) rotate(2deg)}
+.letter p{font-family:var(--f-hand);font-size:1.6rem;line-height:38px;margin-bottom:38px}
+.letter p:last-child{margin-bottom:0}
+.letter .sign{text-align:right;color:var(--salmon-deep);font-weight:700}
+
+/* ---------- VIDEO ---------- */
+.video-zone{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.phone{width:280px;max-width:100%;border-radius:36px;background:var(--ink);padding:12px;box-shadow:0 14px 0 #3a2018}
+.phone video{width:100%;aspect-ratio:9/16;display:block;border-radius:26px;background:var(--salmon);object-fit:cover}
+.video-zone .txt{display:grid;gap:14px;max-width:30rem;min-width:0}
+
+/* ---------- VUELTA AL SOL ---------- */
+.sun-zone{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.orbit-box{display:grid;justify-items:center}
+.orbit{position:relative;width:300px;height:300px;max-width:100%;border-radius:50%;border:2px dashed #EBC4B6}
+.sun{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFE59A,#FFB547);box-shadow:0 0 0 12px rgba(255,200,90,.25),0 0 0 26px rgba(255,200,90,.12)}
+.earth-arm{position:absolute;inset:0;animation:spin 12s linear infinite}
+.earth{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9FE3B2 0 30%,#5D9FE0 31%);border:2px solid var(--ink)}
+.earth::after{content:"Cami";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:var(--f-hand);font-weight:700;font-size:1.1rem;color:var(--salmon-deep);white-space:nowrap}
+.facts-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.fm{background:var(--paper);border-radius:18px;padding:16px;border:2px solid #F6E2D8}
+.fm b{display:block;font-family:var(--f-display);font-size:1.6rem;font-weight:600;color:var(--salmon-deep);font-variant-numeric:tabular-nums;line-height:1.1}
+.fm span{font-size:.92rem;color:var(--ink-soft)}
+
+/* ---------- SABÍAS QUE (flip cards) ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.flip{perspective:900px;border:0;background:none;padding:0;text-align:left;min-height:230px}
+.flip-in{position:relative;width:100%;height:100%;min-height:230px;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px;display:grid;align-content:space-between;gap:10px}
+.front{background:var(--salmon);color:var(--paper)}
+.front:nth-child(1){}
+.flip:nth-child(3n+2) .front{background:var(--lilac-deep)}
+.flip:nth-child(3n+3) .front{background:var(--ink)}
+.front .q{font-family:var(--f-display);font-weight:600;font-size:1.3rem;line-height:1.2}
+.front .tap{font-family:var(--f-hand);font-size:1.3rem;opacity:.9}
+.back{background:var(--paper);border:3px solid #F1D9CC;transform:rotateY(180deg);font-size:.98rem;align-content:center}
+.back b{font-family:var(--f-display);color:var(--salmon-deep)}
+
+/* ---------- PARADOJA ---------- */
+.lab{background:var(--paper);border-radius:28px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;border:3px solid #F6E2D8;margin-top:28px}
+.lab h3{font-size:1.5rem;font-weight:600}
+.lab p{color:var(--ink-soft);margin-top:8px}
+.lab label{font-weight:700;display:block;margin-bottom:6px}
+.lab input[type=range]{width:100%;accent-color:var(--salmon-deep)}
+.big{font-family:var(--f-display);font-weight:700;font-size:clamp(3rem,10vw,4.5rem);color:var(--salmon-deep);line-height:1;font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--lilac)}
+.meter{height:14px;border-radius:99px;background:#F6E2D8;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--salmon-deep);border-radius:99px;transition:width .2s}
+
+/* ---------- DESEOS ---------- */
+.wishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wish{border:0;border-radius:20px;padding:0;min-height:150px;background:var(--peach);position:relative;overflow:hidden;text-align:center}
+.wish .env{position:absolute;inset:0;display:grid;place-items:center;transition:transform .5s ease, opacity .4s}
+.wish .env::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:#FFC48E;clip-path:polygon(0 0,100% 0,50% 100%)}
+.wish .seal{position:relative;width:46px;height:46px;border-radius:50%;background:var(--cherry);color:var(--paper);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.2rem;border:3px solid var(--paper)}
+.wish .txt{position:absolute;inset:0;padding:18px;display:grid;place-items:center;font-family:var(--f-hand);font-size:1.45rem;line-height:1.15;background:var(--paper);opacity:0;transition:opacity .4s .15s}
+.wish[aria-pressed="true"] .env{transform:translateY(-110%);opacity:0}
+.wish[aria-pressed="true"] .txt{opacity:1}
+.wish-own{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.wish-own input{flex:1 1 240px;min-width:0;border:2px solid #F1D9CC;border-radius:999px;padding:12px 18px;font:inherit;background:var(--paper);color:var(--ink)}
+.jar{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.jar span{background:var(--paper);border:2px dashed var(--salmon);border-radius:14px;padding:6px 12px;font-family:var(--f-hand);font-size:1.3rem}
+
+/* ---------- FINAL ---------- */
+.finale{background:var(--salmon);color:var(--paper);text-align:center;padding-block:80px 90px}
+.finale h2{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:700}
+.finale p{font-family:var(--f-hand);font-size:1.8rem;margin-top:10px}
+.finale .btn{margin-top:26px}
+
+canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+@media (max-width:760px){
+  section{padding-block:56px}
+  .hero .wrap,.cake-zone,.player,.video-zone,.sun-zone,.lab{grid-template-columns:1fr}
+  .hero .wrap{text-align:center}
+  .hero-lede{margin-inline:auto}
+  .hero-ctas{justify-content:center}
+  .hero h1 .hand{transform:rotate(-4deg);transform-origin:center}
+  .player{padding:22px}
+  .cards,.wishes{grid-template-columns:1fr 1fr}
+  .phone{justify-self:center}
+}
+@media (max-width:460px){
+  .cards{grid-template-columns:1fr}
+  .wishes{grid-template-columns:1fr 1fr}
+  .wish .txt{font-size:1.25rem}
+  .facts-mini{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="balloon b1" aria-hidden="true"></div>
+  <div class="balloon b2" aria-hidden="true"></div>
+  <div class="balloon b3" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1><span class="hand">¡Feliz cumpleaños,</span><span class="name" id="name" aria-label="Camila">Camila</span>!</h1>
+      <p class="hero-lede">Esta página es tu regalo. Tiene un pastel para apagar, una canción hecha para ti, unas palabras, datos curiosos para aprender algo nuevo y deseos escondidos en sobres. Ve bajando y toca todo.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ink" href="#pastel">Empezar la fiesta</a>
+        <button class="btn btn-light" id="heroPlay" type="button">▶ Escuchar tu canción</button>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="camila.jpg" alt="Foto de perfil de Camila" width="480" height="480">
+      <span class="sticker s1">¡la cumpleañera!</span>
+      <span class="sticker s2">te quiero mucho</span>
+    </div>
+  </div>
+</header>
+<div class="wave" aria-hidden="true"></div>
+
+<nav class="wrap steps" aria-label="Actividades">
+  <a href="#pastel">1 · Pastel</a>
+  <a href="#cancion">2 · Canción</a>
+  <a href="#carta">3 · Palabras</a>
+  <a href="#video">4 · Video</a>
+  <a href="#sol">5 · Vuelta al Sol</a>
+  <a href="#sabias">6 · ¿Sabías que…?</a>
+  <a href="#deseos">7 · Deseos</a>
+</nav>
+
+<!-- PASTEL -->
+<section id="pastel">
+  <div class="wrap cake-zone">
+    <div>
+      <div class="sec-head">
+        <span class="eyebrow">Actividad 1</span>
+        <h2>Apaga las velas</h2>
+        <p>Un cumpleaños no está completo sin soplar velas. Aquí se hace con el dedo.</p>
+      </div>
+      <ol class="how">
+        <li><div><b>Cierra los ojos</b><br>y piensa en un deseo. No se lo cuentes a nadie, así se cumple.</div></li>
+        <li><div><b>Toca cada vela</b><br>para soplarla. Hay cinco, una por cada cosa linda que te espera este año.</div></li>
+        <li><div><b>Cuando se apague la última</b><br>pasa algo. Ya verás.</div></li>
+      </ol>
+    </div>
+    <div class="cake-stage" id="cakeStage">
+      <div class="cake" role="group" aria-label="Pastel con cinco velas">
+        <div class="candles" id="candles"></div>
+        <div class="tier top">
+          <span class="cherry" style="left:22px"></span>
+          <span class="cherry" style="left:80px"></span>
+          <span class="cherry" style="right:22px"></span>
+        </div>
+        <div class="tier bottom"></div>
+        <div class="plate"></div>
+      </div>
+      <p class="cake-msg" id="cakeMsg" aria-live="polite">Quedan 5 velas encendidas</p>
+      <div class="cake-actions">
+        <button class="btn btn-ink" id="blowAll" type="button">Soplar todas</button>
+        <button class="btn btn-light" id="relight" type="button">Volver a encender</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANCIÓN -->
+<section id="cancion" class="song">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Actividad 2</span>
+      <h2>Una canción solo para ti</h2>
+      <p>Letra y melodía hechas para esta página. Dale play y canta siguiendo las palabras que se iluminan, como en un karaoke.</p>
+    </div>
+    <div class="player">
+      <div class="vinyl-box">
+        <div class="vinyl" id="vinyl"><img src="camila.jpg" alt=""></div>
+        <div>
+          <div class="track-title">“Globos de alegría”</div>
+          <div class="track-sub">para Camila · 2 estrofas</div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+        <button class="btn btn-lilac" id="playBtn" type="button" aria-pressed="false">▶ Reproducir</button>
+        <div>
+          <div class="mix" role="group" aria-label="Instrumento">
+            <button class="chip" type="button" data-inst="caja" aria-pressed="true">Cajita musical</button>
+            <button class="chip" type="button" data-inst="piano" aria-pressed="false">Piano</button>
+          </div>
+          <p class="note-tip">Sube el volumen del celular.</p>
+        </div>
+      </div>
+      <div class="lyrics" id="lyrics"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta">
+  <div class="wrap">
+    <div class="sec-head" style="margin-inline:auto;text-align:center">
+      <span class="eyebrow">Actividad 3</span>
+      <h2>Unas palabras para ti</h2>
+    </div>
+    <article class="letter">
+      <p>Querida Camila:</p>
+      <p>Ayer fue tu día y no quería que pasara sin decirte lo mucho que vales. Gracias por tu risa, por tus ocurrencias y por estar cuando hace falta. Tienes esa forma tan tuya de hacer que todo se sienta más liviano.</p>
+      <p>Que este nuevo año te traiga calma cuando la necesites, aventuras cuando te aburras y gente bonita que te cuide como mereces. Sigue siendo tú, que así eres increíble.</p>
+      <p>Feliz cumpleaños. Te quiero mucho.</p>
+      <p class="sign">Con todo mi cariño ♡</p>
+    </article>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" style="background:#FFEDE3">
+  <div class="wrap video-zone">
+    <div class="phone">
+      <video src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Video animado de cumpleaños para Camila"></video>
+    </div>
+    <div class="txt">
+      <span class="eyebrow">Actividad 4</span>
+      <h2 style="font-size:clamp(2rem,5vw,2.8rem);font-weight:600">Un dibujito animado</h2>
+      <p>Este video lo hice cuadro por cuadro. Mira cómo aparece el pastel poquito a poco y cómo se escribe el mensaje.</p>
+      <p><b>Dato didáctico:</b> una animación es una serie de dibujos fijos que pasan muy rápido. Si ves unos 12 dibujos por segundo, tu cerebro deja de verlos separados y los une en movimiento. Por eso los dibujos animados parecen vivos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VUELTA AL SOL -->
+<section id="sol">
+  <div class="wrap sun-zone">
+    <div class="orbit-box">
+      <div class="orbit" aria-label="Animación de la Tierra girando alrededor del Sol">
+        <div class="sun"></div>
+        <div class="earth-arm"><div class="earth"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:8px">
+        <span class="eyebrow">Actividad 5</span>
+        <h2>Diste una vuelta más al Sol</h2>
+        <p>Cumplir años es, literalmente, completar un viaje alrededor del Sol. Esto es lo que recorriste desde tu último cumpleaños:</p>
+      </div>
+      <div class="facts-mini">
+        <div class="fm"><b id="km">0</b><span>millones de km viajados</span></div>
+        <div class="fm"><b>107 000</b><span>km por hora, la velocidad de la Tierra</span></div>
+        <div class="fm"><b>365</b><span>amaneceres que viviste este año</span></div>
+        <div class="fm"><b>8 760</b><span>horas para reír (y dormir un poco)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SABÍAS QUE -->
+<section id="sabias" style="background:#FFEDE3">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Actividad 6</span>
+      <h2>¿Sabías que…?</h2>
+      <p>Datos curiosos sobre los cumpleaños. Toca cada tarjeta para darle la vuelta.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+
+    <div class="lab">
+      <div>
+        <h3>Experimento: la paradoja del cumpleaños</h3>
+        <p>¿Cuántas personas tiene que haber en una fiesta para que sea probable que dos cumplan años el mismo día? Mucha gente dice 183, pero la respuesta es muchísimo menor. Mueve la barra y descúbrelo.</p>
+      </div>
+      <div>
+        <label for="people">Personas en la fiesta: <span id="pn">23</span></label>
+        <input id="people" type="range" min="2" max="70" value="23">
+        <div class="big" id="pp">50,7 %</div>
+        <div class="meter"><i id="pm"></i></div>
+        <p id="pt" style="margin-top:10px"></p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESEOS -->
+<section id="deseos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Actividad 7</span>
+      <h2>Seis sobres, seis deseos</h2>
+      <p>Cada sobre guarda un deseo para tu nuevo año. Ábrelos todos y luego agrega uno tuyo al frasco.</p>
+    </div>
+    <div class="wishes" id="wishes"></div>
+    <form class="wish-own" id="wishForm">
+      <label for="wishIn" class="sr" style="position:absolute;left:-9999px">Tu deseo</label>
+      <input id="wishIn" maxlength="80" placeholder="Escribe tu propio deseo…" autocomplete="off">
+      <button class="btn btn-ink" type="submit">Guardar en el frasco</button>
+    </form>
+    <div class="jar" id="jar" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer class="finale">
+  <div class="wrap">
+    <h2>¡Que cumplas muchos más, Camila!</h2>
+    <p>Gracias por existir.</p>
+    <button class="btn btn-light" id="party" type="button">Lanzar confeti</button>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* ---------- Nombre que rebota ---------- */
+  const nm = document.getElementById('name');
+  nm.innerHTML = [...'Camila'].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*0.12}s">${c}</span>`).join('');
+
+  /* ---------- Confeti ---------- */
+  const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+  const colors = ['#F2A491','#FFD3A8','#AEB8E6','#6E7BC4','#E2533F','#FFFFFF','#9FE3B2'];
+  let parts = [], raf = null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; }
+  size(); addEventListener('resize', size);
+  function burst(n=160, x=innerWidth/2, y=innerHeight*0.35){
+    if (reduce) return;
+    for (let i=0;i<n;i++){
+      const a = Math.random()*Math.PI*2, s = 4+Math.random()*9;
+      parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:4+Math.random()*6,c:colors[i%colors.length],rot:Math.random()*6,vr:(Math.random()-.5)*.3,life:0,shape:Math.random()<.3?'c':'r'});
+    }
+    if (!raf) loop();
+  }
+  function loop(){
+    cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    parts.forEach(p=>{ p.vy+=.22; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life++;
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle=p.c;
+      if(p.shape==='c'){cx.beginPath();cx.arc(0,0,p.r/1.6,0,7);cx.fill();} else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);
+      cx.restore(); });
+    parts = parts.filter(p=>p.y<innerHeight+40 && p.life<400);
+    raf = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0,0,innerWidth,innerHeight), null);
+  }
+  document.getElementById('party').addEventListener('click', e=>{ burst(220, e.clientX, e.clientY); chime(); });
+
+  /* ---------- Audio ---------- */
+  let ac = null;
+  function ctx(){ if(!ac) ac = new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac; }
+  const hz = m => 440*Math.pow(2,(m-69)/12);
+  let inst = 'caja';
+  function tone(m, t, dur, vol=.18, kind=inst){
+    const a = ctx(), o = a.createOscillator(), g = a.createGain();
+    o.type = kind==='piano' ? 'triangle' : 'sine';
+    o.frequency.value = hz(m);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.01);
+    g.gain.exponentialRampToValueAtTime(.001,t+Math.max(dur, kind==='caja'?.9:.6));
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t+Math.max(dur,1)+.1);
+    if(kind==='caja'){ // brillo de cajita musical
+      const o2=a.createOscillator(), g2=a.createGain(); o2.type='sine'; o2.frequency.value=hz(m+12);
+      g2.gain.setValueAtTime(0,t); g2.gain.linearRampToValueAtTime(vol*.35,t+.005); g2.gain.exponentialRampToValueAtTime(.001,t+.5);
+      o2.connect(g2).connect(a.destination); o2.start(t); o2.stop(t+.6);
+    }
+  }
+  function chime(){ const t=ctx().currentTime; [72,76,79,84].forEach((m,i)=>tone(m,t+i*.08,.4,.12,'caja')); }
+  function puff(){ const a=ctx(), t=a.currentTime, b=a.createBuffer(1,a.sampleRate*.3,a.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
+    const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; f.type='lowpass'; f.frequency.value=900; g.gain.value=.25;
+    s.connect(f).connect(g).connect(a.destination); s.start(t); }
+
+  /* ---------- Pastel ---------- */
+  const candlesEl = document.getElementById('candles'), msg = document.getElementById('cakeMsg'), stage = document.getElementById('cakeStage');
+  const N = 5; let lit = N;
+  const lines = ['¡Eso! Quedan 4','Vas bien, quedan 3','Ya casi: quedan 2','¡La última!'];
+  for(let i=0;i<N;i++){
+    const b=document.createElement('button'); b.type='button'; b.className='candle'; b.setAttribute('aria-label',`Vela ${i+1}, encendida`);
+    b.style.height = (52 + (i%2?0:8))+'px';
+    b.innerHTML='<span class="flame"></span><span class="smoke"></span>';
+    b.addEventListener('click',()=>blow(b));
+    candlesEl.appendChild(b);
+  }
+  function blow(b){
+    if(b.classList.contains('out')) return;
+    b.classList.add('out'); b.setAttribute('aria-label','Vela apagada'); lit--; try{puff();}catch(e){}
+    if(lit===0){ msg.textContent='¡Deseo pedido! Que se cumpla, Camila ✨'; stage.classList.add('dark'); setTimeout(()=>stage.classList.remove('dark'),2200); burst(240); setTimeout(chime,150); }
+    else msg.textContent = lines[N-lit-1];
+  }
+  document.getElementById('blowAll').addEventListener('click',()=>{ [...candlesEl.children].forEach((b,i)=>setTimeout(()=>blow(b),i*140)); });
+  document.getElementById('relight').addEventListener('click',()=>{ [...candlesEl.children].forEach(b=>{b.classList.remove('out');b.setAttribute('aria-label','Vela encendida');}); lit=N; msg.textContent='Quedan 5 velas encendidas'; stage.classList.remove('dark'); });
+
+  /* ---------- Canción (letra y melodía originales) ---------- */
+  // [palabra, nota MIDI, tiempos]
+  const C=60,D=62,E=64,F=65,G=67,A=69,B=71,C2=72,D2=74;
+  const song = [
+    {label:'Estrofa', lines:[
+      [['Hoy',E,1],['el',E,.5],['sol',G,1],['salió',A,1.5],['más',G,1],['temprano,',E,2]],
+      [['porque',F,1],['sabe',F,1],['que',E,.5],['es',D,.5],['tu',E,1],['día,',F,1],['Camila.',G,2.5]],
+      [['Hay',E,1],['un',E,.5],['pastel,',G,1.5],['hay',A,1],['mil',C2,1],['abrazos,',B,2.5]],
+      [['y',A,.5],['una',G,1],['velita',F,1.5],['que',E,.5],['brilla,',D,1.5],['brilla.',C,3]],
+    ], chords:[[48,55,64],[53,57,60],[45,52,57],[43,50,55]]},
+    {label:'Coro', lines:[
+      [['¡Feliz',G,1],['cumpleaños,',C2,2.5],['Camila!',B,2.5]],
+      [['Que',A,.5],['la',A,.5],['vida',B,1],['te',C2,1],['sonría,',D2,2.5]],
+      [['que',C2,.5],['tus',B,.5],['sueños',A,1.5],['vuelen',G,1],['alto',A,2.5]],
+      [['como',G,1],['globos',F,1.5],['de',E,.5],['alegría.',C,3.5]],
+    ], chords:[[48,55,64],[53,57,60],[45,52,57],[43,55,60]]},
+  ];
+  const lyr = document.getElementById('lyrics'); const words=[]; const lineEls=[];
+  song.forEach(st=>{
+    const s=document.createElement('div'); s.className='stanza';
+    s.innerHTML=`<div class="stanza-label">${st.label}</div>`;
+    st.lines.forEach(l=>{
+      const p=document.createElement('div'); p.className='line';
+      l.forEach(([w],i)=>{ const sp=document.createElement('span'); sp.className='w'; sp.textContent=w; p.appendChild(sp); if(i<l.length-1) p.append(' '); words.push(sp); });
+      s.appendChild(p); lineEls.push(p);
+    });
+    lyr.appendChild(s);
+  });
+  const BEAT = 60/112;
+  let playing=false, timers=[], startAt=0, total=0;
+  const playBtn=document.getElementById('playBtn'), vinyl=document.getElementById('vinyl'), prog=document.getElementById('prog');
+  function clearHL(){ words.forEach(w=>w.classList.remove('lit')); lineEls.forEach(l=>l.classList.remove('now','past')); }
+  function stop(){ timers.forEach(clearTimeout); timers=[]; playing=false; playBtn.textContent='▶ Reproducir'; playBtn.setAttribute('aria-pressed','false'); vinyl.classList.remove('spin'); }
+  function play(){
+    const a=ctx(); stop(); clearHL(); playing=true; playBtn.textContent='■ Detener'; playBtn.setAttribute('aria-pressed','true'); vinyl.classList.add('spin');
+    let t=a.currentTime+.25, wi=0, li=0; startAt=t;
+    // intro
+    [C2,G,E,G].forEach((m,i)=>tone(m,t+i*BEAT*.5,BEAT*.5,.12)); t+=BEAT*2;
+    song.forEach(st=>{
+      st.lines.forEach((l,k)=>{
+        const lineStart=t, lineIdx=li++;
+        const lineLen=l.reduce((s,x)=>s+x[2],0)*BEAT;
+        // acorde suave
+        st.chords[k].forEach((m,j)=>{ for(let b=0;b<lineLen/BEAT;b+=2) tone(m,lineStart+b*BEAT+j*.03,BEAT*2,.05,'piano'); });
+        timers.push(setTimeout(()=>{ lineEls.forEach((e,i)=>{e.classList.toggle('now',i===lineIdx); e.classList.toggle('past',i<lineIdx);}); }, (lineStart-a.currentTime)*1000));
+        l.forEach(([w,m,d])=>{ const idx=wi++; tone(m,t,d*BEAT); const at=t;
+          timers.push(setTimeout(()=>words[idx].classList.add('lit'), (at-a.currentTime)*1000)); t+=d*BEAT; });
+      });
+      t+=BEAT;
+    });
+    // final
+    [C,E,G,C2].forEach((m,i)=>tone(m,t+i*.12,1.4,.12));
+    total=t+1.5-startAt;
+    timers.push(setTimeout(()=>{ stop(); lineEls.forEach(e=>{e.classList.remove('now');e.classList.add('past');}); burst(140); }, (t+1.2-a.currentTime)*1000));
+    tick();
+  }
+  function tick(){ if(!playing){ return; } prog.style.width=Math.min(100,(ac.currentTime-startAt)/total*100)+'%'; requestAnimationFrame(tick); }
+  playBtn.addEventListener('click',()=> playing ? stop() : play());
+  document.getElementById('heroPlay').addEventListener('click',()=>{ document.getElementById('cancion').scrollIntoView({behavior:reduce?'auto':'smooth'}); if(!playing) play(); });
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{ inst=c.dataset.inst; document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c))); }));
+
+  /* ---------- Vuelta al Sol: contador ---------- */
+  const km=document.getElementById('km'); let counted=false;
+  function count(){ if(counted) return; counted=true; const end=940, t0=performance.now();
+    (function f(now){ const p=Math.min(1,(now-t0)/1600); km.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); })(t0); }
+  if('IntersectionObserver' in window){ new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){count();o.disconnect();} },{threshold:.4}).observe(km); } else km.textContent='940';
+  setTimeout(()=>{ if(!counted) km.textContent='940'; }, 4000);
+
+  /* ---------- ¿Sabías que? ---------- */
+  const facts = [
+    ['¿Por qué ponemos velas en el pastel?','Se cuenta que en la antigua <b>Grecia</b> llevaban pasteles redondos al templo de la diosa Artemisa, con velas encima para que brillaran como la Luna.'],
+    ['¿Quién inventó la fiesta con pastel?','En <b>Alemania</b>, hace unos 250 años, festejaban el <i>Kinderfest</i>: un pastel con una vela por cada año, más una extra “para la vida que viene”.'],
+    ['¿De dónde salió la canción de cumpleaños?','La melodía más famosa viene de una canción para saludar en clase, <b>“Good Morning to All”</b>, escrita en 1893 por dos hermanas maestras.'],
+    ['¿Por qué soplar las velas?','La tradición dice que el humo lleva tu deseo hacia arriba. Por eso hay que <b>apagarlas todas de un soplido</b> y no contar el deseo.'],
+    ['¿Cuántas personas cumplen años hoy?','Somos más de 8000 millones en el mundo, así que cada día cumplen años unos <b>22 millones de personas</b>. Pero solo una se llama Camila y es tu amiga favorita.'],
+    ['¿Qué es un “no cumpleaños”?','Es cualquier día que no es tu cumpleaños, o sea, <b>364 días al año</b>. La idea viene de un libro de 1871 y sirve como excusa para celebrar siempre.'],
+  ];
+  const cards=document.getElementById('cards');
+  facts.forEach(([q,a])=>{ const b=document.createElement('button'); b.type='button'; b.className='flip'; b.setAttribute('aria-pressed','false');
+    b.innerHTML=`<div class="flip-in"><div class="face front"><span class="q">${q}</span><span class="tap">toca para descubrir →</span></div><div class="face back"><p>${a}</p></div></div>`;
+    b.addEventListener('click',()=>b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true'));
+    cards.appendChild(b); });
+
+  /* ---------- Paradoja ---------- */
+  const rng=document.getElementById('people'), pn=document.getElementById('pn'), pp=document.getElementById('pp'), pm=document.getElementById('pm'), pt=document.getElementById('pt'), dots=document.getElementById('dots');
+  function prob(n){ let q=1; for(let k=0;k<n;k++) q*=(365-k)/365; return 1-q; }
+  function upd(){ const n=+rng.value, p=prob(n);
+    pn.textContent=n; pp.textContent=(p*100).toLocaleString('es',{maximumFractionDigits:1,minimumFractionDigits:1})+' %'; pm.style.width=(p*100)+'%';
+    pt.textContent = n<15 ? 'Todavía es poco probable. Invita a más gente.' : n<23 ? 'Se va acercando a la mitad…' : n<40 ? 'Con 23 personas ya es más probable que sí a que no. ¡Sorprendente!' : n<57 ? 'Casi seguro que dos personas comparten cumpleaños.' : 'Con 57 o más personas, la probabilidad pasa del 99 %.';
+    dots.innerHTML='<i></i>'.repeat(n); }
+  rng.addEventListener('input',upd); upd();
+
+  /* ---------- Deseos ---------- */
+  const wishes=['Que te rías hasta que te duela la panza','Que viajes a un lugar que siempre soñaste','Que todo lo que estudies o empieces te salga increíble','Paz, salud y mucha comida rica','Amigos que te cuiden como tú cuidas a los demás','Un año lleno de momentos para recordar'];
+  const wEl=document.getElementById('wishes');
+  wishes.forEach((w,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='wish'; b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label',`Sobre ${i+1}`);
+    b.innerHTML=`<span class="env"><span class="seal">${i+1}</span></span><span class="txt">${w}</span>`;
+    b.addEventListener('click',e=>{ if(b.getAttribute('aria-pressed')==='true') return; b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label',w);
+      const r=b.getBoundingClientRect(); burst(40,r.left+r.width/2,r.top+r.height/2); chime(); });
+    wEl.appendChild(b); });
+  const jar=document.getElementById('jar'); let saved=[];
+  try{ saved=JSON.parse(localStorage.getItem('deseos-camila')||'[]'); }catch(e){}
+  function drawJar(){ jar.innerHTML=''; saved.forEach(s=>{ const sp=document.createElement('span'); sp.textContent=s; jar.appendChild(sp); }); }
+  drawJar();
+  document.getElementById('wishForm').addEventListener('submit',e=>{ e.preventDefault(); const i=document.getElementById('wishIn'); const v=i.value.trim(); if(!v) return;
+    saved.push(v); try{ localStorage.setItem('deseos-camila',JSON.stringify(saved)); }catch(e){} drawJar(); i.value=''; burst(60); });
+
+  /* Confeti de bienvenida */
+  setTimeout(()=>burst(120, innerWidth/2, innerHeight*.25), 500);
+})();
+</script>
+</body>
+</html>
